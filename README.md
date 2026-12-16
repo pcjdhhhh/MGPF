@@ -10,6 +10,22 @@ MGPF uses a pretrained vision model to encode recurrence plots and a pretrained 
 
 ![Algorithm 1 from the manuscript: Margin-Guided Partition Fusion](figures/pseudocode.png)
 
+## Pretrained models
+
+The following encoders were evaluated on UCR datasets.
+
+| View | Model | Pretrained checkpoint or weights |
+| --- | --- | --- |
+| Visual | Swin Transformer Base | [`swin_base_patch4_window7_224.ms_in22k_ft_in1k`](https://huggingface.co/timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k) |
+| Visual | ViT-Base/16 | [`vit_base_patch16_224.augreg2_in21k_ft_in1k`](https://huggingface.co/timm/vit_base_patch16_224.augreg2_in21k_ft_in1k) |
+| Visual | **ResNet-101** | [`ResNet101_Weights.IMAGENET1K_V1`](https://docs.pytorch.org/vision/0.19/models/generated/torchvision.models.resnet101.html) |
+| Visual | ConvNeXt-Base | [`convnext_base.fb_in22k_ft_in1k`](https://huggingface.co/timm/convnext_base.fb_in22k_ft_in1k) |
+| Visual | MLP-Mixer-B/16 | [`mixer_b16_224.goog_in21k_ft_in1k`](https://huggingface.co/timm/mixer_b16_224.goog_in21k_ft_in1k) |
+| Temporal | **MOMENT-1-Large** | [`AutonLab/MOMENT-1-large`](https://huggingface.co/AutonLab/MOMENT-1-large) |
+| Temporal | Chronos-T5-Small | [`amazon/chronos-t5-small`](https://huggingface.co/amazon/chronos-t5-small) |
+
+The released MGPF implementation uses ResNet-101 to encode recurrence plots and MOMENT-1-Large in embedding mode to encode the original time series.
+
 ## Installation
 
 Use a Python 3.12 environment. To install the CUDA 12.1 PyTorch builds on Windows or Linux, run the first command before installing the other dependencies. The standard PyTorch builds or the [official CPU wheels](https://docs.pytorch.org/get-started/previous-versions/#v241) can also be used for CPU execution.
